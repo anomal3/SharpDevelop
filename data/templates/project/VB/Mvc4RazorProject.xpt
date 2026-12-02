@@ -10,7 +10,7 @@
 		<Subcategory>ASP.NET MVC 4</Subcategory>
 		<Icon>VB.Project.MvcRazorProject</Icon>
 		<Description>ASP.NET MVC 4 Application using Razor</Description>
-		<SupportedTargetFrameworks>v4.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 
 	<!-- Actions -->

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator   = "Siegfried Pammer"
           created      = "14/11/2010"
           lastModified = "14/11/2010">
@@ -10,7 +10,7 @@
 		<Subcategory>${res:Templates.File.Categories.WindowsApplications}</Subcategory>
 		<Icon>VB.Project.Form</Icon>
 		<Description>${res:Templates.Project.SysTrayIcon.Description}</Description>
-		<SupportedTargetFrameworks>v2.0;v3.5Client</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v3.5Client;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->

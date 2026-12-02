@@ -8,7 +8,7 @@
 		<Subcategory>ASP.NET</Subcategory>
 		<Icon>VB.Project.WebProject</Icon>
 		<Description>${res:Templates.Project.WebPage.Description}</Description>
-		<SupportedTargetFrameworks>v2.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 
 	<!-- Actions -->

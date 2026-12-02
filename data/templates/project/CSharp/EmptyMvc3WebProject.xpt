@@ -10,7 +10,7 @@
 		<Subcategory>ASP.NET MVC 3</Subcategory>
 		<Icon>C#.Project.WebProject</Icon>
 		<Description>Empty ASP.NET MVC 3 Application</Description>
-		<SupportedTargetFrameworks>v4.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 
 	<Project language="C#">

@@ -73,7 +73,14 @@ namespace ICSharpCode.SharpDevelop.Project
 			return null;
 		}
 		
-		internal const string DefaultTargetFrameworkVersion = "v4.0";
+		/// <summary>
+		/// Framework suggested in the 'new project' dialog when the user has not picked one yet.
+		/// This fork targets .NET Framework 4.8, so v4.8 is suggested when its runtime is present;
+		/// otherwise fall back to v4.0, which every .NET 4.x installation supports.
+		/// </summary>
+		internal static string DefaultTargetFrameworkVersion {
+			get { return Net48.IsAvailable() ? Net48.TargetFrameworkVersion : Net40.TargetFrameworkVersion; }
+		}
 		internal const string DefaultTargetFrameworkProfile = "";
 		
 		/// <summary>

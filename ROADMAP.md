@@ -39,7 +39,7 @@
 **запускается**: IDE стартует, аддины грузятся, workbench поднимается, Start Page открывается.
 `SharpDevelop.Tests.sln` — **0 ошибок**.
 
-## Веха 2 — .NET Framework 4.6 / 4.7 / 4.8 / 4.8.1 в самой IDE (🔶 начата: п.1–2 готовы)
+## Веха 2 — .NET Framework 4.6 / 4.7 / 4.8 / 4.8.1 в самой IDE (✅ готова)
 
 1. В список целевых фреймворков IDE добавлены v4.6, v4.6.1, v4.6.2, v4.7, v4.7.1, v4.7.2, v4.8, v4.8.1:
    константы в `Versions`, `TargetFramework.Net46 … Net481`, свойство `TargetFramework.SupportedNet4xFrameworks`
@@ -51,8 +51,29 @@
    `RedistLists` дополнен `FromTargetingPack(...)`: список разрешённых сборок для 4.6–4.8.1 читается из
    реально установленного targeting pack (`Reference Assemblies\...\.NETFramework\v4.8\RedistList\FrameworkList.xml`),
    с откатом на статический список Net45, если пак отсутствует.
-3. Добавлены **шаблоны проектов** (.xpt) для каждого нового целевого фреймворка
-   (`data/templates/project/CSharp/…`), включая AssemblyInfo-шаблоны — **ещё не сделано**.
+3. Все шаблоны проектов (`.xpt`, C# и VB — 46 файлов в `data/templates/project/…`) теперь объявляют
+   новые целевые фреймворки: в тег `<SupportedTargetFrameworks>` добавлены `v4.0;v4.8`
+   (механизм `ProjectTemplateImpl` раскрывает их через `IsBasedOn` во все 4.x от 4.0 до 4.8.1,
+   поэтому отдельного `.xpt`-варианта на каждую версию не требуется). Исключение —
+   `SilverlightApplication.xpt`: Silverlight 5 действительно поддерживает только v4.0/Silverlight5,
+   ему новые фреймворки не добавляли. Формат `v4.6;v4.6.1;…` в шаблонах не используется: те же версии
+   IDE уже даёт из списка AddInTree, а в диалоге «New Project» показывается только то, что реально
+   установлено на машине.
+   AssemblyInfo-шаблоны (`DefaultAssemblyInfo.cs`, `WPFAssemblyInfo.cs`, `PortableAssemblyInfo.cs`)
+   от версии фреймворка не зависят — новых файлов не потребовалось.
+4. `TargetFramework.DefaultTargetFrameworkVersion` больше не зашит как `v4.0`: это свойство,
+   которое предлагает v4.8, если его runtime установлен (`DotnetDetection.IsDotnet48Installed()`),
+   и v4.0 иначе. Диалог «New Project» по умолчанию теперь предлагает 4.8, а не 4.0.
+5. `build.cmd` починен: поиск MSBuild через `vswhere` был сломан (в `for /f` путь из `vswhere`
+   обрезается по пробелу → `MSBuild.exe не найден`), теперь путь читается из временного файла;
+   добавлены запасные каталоги поиска (`Program Files`, `Program Files (x86)`, Preview-установки VS);
+   аргумент `tests` больше не попадает в командную строку MSBuild (раньше `build.cmd tests` давал
+   `MSBUILD : error MSB1008`).
+
+Итог (проверено сборкой на этой машине): `build.cmd tests` — `SharpDevelop.sln` и
+`SharpDevelop.Tests.sln` собираются с **0 ошибок** (97 и 4 предупреждения CS0618 — устаревшие
+события `ProjectService.*`, к вехе отношения не имеют). Все 50 `.xpt` после правки остаются
+корректным XML.
 
 ## Веха 3 — Поддержка .NET Core (ASP.NET пока без) (⏳ в работе)
 

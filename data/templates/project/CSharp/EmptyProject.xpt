@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator   = "Mike Krueger"
           created      = "01/10/2001"
           lastModified = "12/01/2006">
@@ -9,7 +9,7 @@
 		<Category>C#</Category>
 		<Icon>C#.Project.EmptyProject</Icon>
 		<Description>${res:Templates.Project.EmptyProject.Description}</Description>
-		<SupportedTargetFrameworks>v2.0;v3.5Client</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v3.5Client;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<Project language = "C#">

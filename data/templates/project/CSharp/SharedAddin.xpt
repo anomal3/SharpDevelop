@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator = "Mathias Simmack" created = "01/06/06" lastModified = "04/29/07">
 
 	<!-- Template Header -->
@@ -13,7 +13,7 @@
 		<Category>C#</Category>
 		<Icon>C#.Project.Library</Icon>
 		<Description>${res:Templates.Project.SharedAddin.Description}</Description>
-		<SupportedTargetFrameworks>v2.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->

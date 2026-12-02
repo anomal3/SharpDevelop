@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator = "Daniel Grunwald" created = "26/04/2005">
 	
 	<!-- Template Header -->
@@ -8,7 +8,7 @@
 		<Subcategory>SharpDevelop</Subcategory>
 		<Icon>C#.Project.ControlLibrary</Icon>
 		<Description>${res:Templates.Project.SharpDevelopAddin.Description}</Description>
-		<SupportedTargetFrameworks>v4.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->

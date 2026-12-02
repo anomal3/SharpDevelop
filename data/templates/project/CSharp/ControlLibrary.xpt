@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator   = "Mike Krueger"
           created      = "06/10/2001"
           lastModified = "14/01/2006">
@@ -10,7 +10,7 @@
 		<Subcategory>${res:Templates.File.Categories.WindowsApplications}</Subcategory>
 		<Icon>C#.Project.ControlLibrary</Icon>
 		<Description>${res:Templates.Project.UserControlLibrary.Description}</Description>
-		<SupportedTargetFrameworks>v2.0;v3.5Client</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v3.5Client;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->

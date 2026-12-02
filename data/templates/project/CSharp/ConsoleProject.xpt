@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator = "Mike Krueger">
 	
 	<!-- Template Header -->
@@ -8,7 +8,7 @@
 		<Subcategory>${res:Templates.File.Categories.WindowsApplications}</Subcategory>
 		<Icon>C#.Project.DOSProject</Icon>
 		<Description>${res:Templates.Project.ConsoleProject.Description}</Description>
-		<SupportedTargetFrameworks>v2.0;v3.5Client</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v2.0;v3.5Client;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->

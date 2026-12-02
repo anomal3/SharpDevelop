@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template
 	author="Eusebiu Marcu"
 	created="03/08/2011"
@@ -12,7 +12,7 @@
 		<Subcategory>WCF</Subcategory>
 		<Icon>C#.Project.WCFServiceProject</Icon>
 		<Description>WCF Service</Description>
-		<SupportedTargetFrameworks>v3.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v3.0;v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 
 	<!-- Actions -->

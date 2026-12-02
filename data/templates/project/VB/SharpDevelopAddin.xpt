@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <Template originator   = "Markus Palme"
           created      = "23/01/2006"
           lastModified = "23/01/2006">
@@ -10,7 +10,7 @@
 		<Subcategory>SharpDevelop</Subcategory>
 		<Icon>VB.Project.ControlLibrary</Icon>
 		<Description>${res:Templates.Project.SharpDevelopAddin.Description}</Description>
-		<SupportedTargetFrameworks>v4.0</SupportedTargetFrameworks>
+		<SupportedTargetFrameworks>v4.0;v4.8</SupportedTargetFrameworks>
 	</TemplateConfiguration>
 	
 	<!-- Actions -->
