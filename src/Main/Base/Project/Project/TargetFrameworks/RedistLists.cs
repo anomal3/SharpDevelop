@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2014 AlphaSierraPapa for the SharpDevelop Team
+// Copyright (c) 2014 AlphaSierraPapa for the SharpDevelop Team
 // 
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this
 // software and associated documentation files (the "Software"), to deal in the Software
@@ -18,6 +18,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using ICSharpCode.SharpDevelop.Parser;
 
@@ -28,6 +29,34 @@ namespace ICSharpCode.SharpDevelop.Project.TargetFrameworks
 		static IReadOnlyList<DomAssemblyName> MakeList(params string[] assemblyNames)
 		{
 			return Array.ConvertAll(assemblyNames, n => new DomAssemblyName(n));
+		}
+		
+		/// <summary>
+		/// Reads the redist list of an installed targeting pack
+		/// ('Reference Assemblies\Microsoft\Framework\.NETFramework\v&lt;version&gt;\RedistList\FrameworkList.xml').
+		/// Falls back to 'fallback' when none of the listed targeting packs is installed, so that a
+		/// missing targeting pack never breaks the IDE start-up.
+		/// </summary>
+		static IReadOnlyList<DomAssemblyName> FromTargetingPack(IReadOnlyList<DomAssemblyName> fallback, params string[] packVersions)
+		{
+			foreach (string packVersion in packVersions) {
+				try {
+					string programFiles = Environment.GetEnvironmentVariable("ProgramFiles(x86)")
+					                      ?? Environment.GetEnvironmentVariable("ProgramFiles");
+					if (string.IsNullOrEmpty(programFiles))
+						continue;
+					string file = Path.Combine(programFiles,
+						@"Reference Assemblies\Microsoft\Framework\.NETFramework\v" + packVersion + @"\RedistList\FrameworkList.xml");
+					if (File.Exists(file)) {
+						IReadOnlyList<DomAssemblyName> list = TargetFramework.ReadRedistList(file);
+						if (list != null && list.Count > 0)
+							return list;
+					}
+				} catch (Exception) {
+					// unusable targeting pack: try the next candidate, then the fallback list
+				}
+			}
+			return fallback;
 		}
 		
 		public static readonly IReadOnlyList<DomAssemblyName> Net20 = MakeList(
@@ -533,5 +562,15 @@ namespace ICSharpCode.SharpDevelop.Project.TargetFrameworks
 			"WindowsFormsIntegration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35",
 			"XamlBuildTask, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
 		);
+
+
+		public static readonly IReadOnlyList<DomAssemblyName> Net46 = FromTargetingPack(Net45, "4.6", "4.6.1", "4.7.1");
+		public static readonly IReadOnlyList<DomAssemblyName> Net461 = FromTargetingPack(Net45, "4.6.1", "4.6.2", "4.7.1");
+		public static readonly IReadOnlyList<DomAssemblyName> Net462 = FromTargetingPack(Net45, "4.6.2", "4.6.1", "4.7.1");
+		public static readonly IReadOnlyList<DomAssemblyName> Net47 = FromTargetingPack(Net45, "4.7", "4.7.1", "4.7.2");
+		public static readonly IReadOnlyList<DomAssemblyName> Net471 = FromTargetingPack(Net45, "4.7.1", "4.7.2", "4.6.2");
+		public static readonly IReadOnlyList<DomAssemblyName> Net472 = FromTargetingPack(Net45, "4.7.2", "4.7.1", "4.8");
+		public static readonly IReadOnlyList<DomAssemblyName> Net48 = FromTargetingPack(Net45, "4.8", "4.8.1", "4.7.2");
+		public static readonly IReadOnlyList<DomAssemblyName> Net481 = FromTargetingPack(Net45, "4.8.1", "4.8", "4.7.2");
 	}
 }

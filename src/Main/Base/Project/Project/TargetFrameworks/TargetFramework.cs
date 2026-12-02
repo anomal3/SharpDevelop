@@ -38,6 +38,26 @@ namespace ICSharpCode.SharpDevelop.Project
 		public static readonly TargetFramework Net45 = new DotNet4x(Versions.V4_5, RedistLists.Net45, DotnetDetection.IsDotnet45Installed);
 		public static readonly TargetFramework Net451 = new DotNet4x(Versions.V4_5_1, RedistLists.Net45, DotnetDetection.IsDotnet451Installed);
 		public static readonly TargetFramework Net452 = new DotNet4x(Versions.V4_5_2, RedistLists.Net45, DotnetDetection.IsDotnet452Installed);
+		public static readonly TargetFramework Net46 = new DotNet4x(Versions.V4_6, RedistLists.Net46, DotnetDetection.IsDotnet46Installed);
+		public static readonly TargetFramework Net461 = new DotNet4x(Versions.V4_6_1, RedistLists.Net461, DotnetDetection.IsDotnet461Installed);
+		public static readonly TargetFramework Net462 = new DotNet4x(Versions.V4_6_2, RedistLists.Net462, DotnetDetection.IsDotnet462Installed);
+		public static readonly TargetFramework Net47 = new DotNet4x(Versions.V4_7, RedistLists.Net47, DotnetDetection.IsDotnet47Installed);
+		public static readonly TargetFramework Net471 = new DotNet4x(Versions.V4_7_1, RedistLists.Net471, DotnetDetection.IsDotnet471Installed);
+		public static readonly TargetFramework Net472 = new DotNet4x(Versions.V4_7_2, RedistLists.Net472, DotnetDetection.IsDotnet472Installed);
+		public static readonly TargetFramework Net48 = new DotNet4x(Versions.V4_8, RedistLists.Net48, DotnetDetection.IsDotnet48Installed);
+		public static readonly TargetFramework Net481 = new DotNet4x(Versions.V4_8_1, RedistLists.Net481, DotnetDetection.IsDotnet481Installed);
+		
+		/// <summary>
+		/// All desktop .NET Framework 4.x target frameworks known to this IDE version, newest first.
+		/// Used by the tree-based target framework selection in the project options.
+		/// </summary>
+		public static IReadOnlyList<TargetFramework> SupportedNet4xFrameworks {
+			get {
+				return new TargetFramework[] {
+					Net481, Net48, Net472, Net471, Net47, Net462, Net461, Net46, Net452, Net451, Net45, Net40
+				};
+			}
+		}
 		
 		/// <summary>
 		/// Retrieves a target framework by a 'name'.
