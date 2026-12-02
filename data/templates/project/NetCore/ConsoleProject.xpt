@@ -1,0 +1,44 @@
+﻿<?xml version="1.0"?>
+<Template originator = "BlueBoxProduction">
+	
+	<!-- Template Header -->
+	<TemplateConfiguration>
+		<Name>.NET Core Console Project</Name>
+		<Category>.NET Core</Category>
+		<Subcategory>Console</Subcategory>
+		<Icon>C#.Project.DOSProject</Icon>
+		<Description>Console application for .NET 6/8/9/10 (SDK style project, built with the 'dotnet' CLI)</Description>
+		<SupportedTargetFrameworks>net6.0;net8.0;net9.0;net10.0</SupportedTargetFrameworks>
+	</TemplateConfiguration>
+	
+	<!-- Actions -->
+	<Actions>
+		<Open filename = "Program.cs"/>
+	</Actions>
+	
+	<!-- Template Content -->
+	<Project language = "C#Core">
+		<PropertyGroup>
+			<OutputType>Exe</OutputType>
+			<Nullable>enable</Nullable>
+			<ImplicitUsings>enable</ImplicitUsings>
+		</PropertyGroup>
+		<Files>
+			<File name="Program.cs"><![CDATA[${StandardHeader.C#}
+using System;
+
+namespace ${StandardNamespace}
+{
+	class Program
+	{
+		static void Main(string[] args)
+		{
+			Console.WriteLine("Hello World!");
+			
+			// TODO: Implement Functionality Here
+		}
+	}
+}]]></File>
+		</Files>
+	</Project>
+</Template>

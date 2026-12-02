@@ -2454,5 +2454,9 @@
 		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="Net472" />
 		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="Net48" />
 		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="Net481" />
+		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="NetCore60" />
+		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="NetCore80" />
+		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="NetCore90" />
+		<Static class="ICSharpCode.SharpDevelop.Project.TargetFramework" member="NetCore100" />
 	</Path>
 </AddIn>

@@ -216,12 +216,14 @@
     <Compile Include="Project\ProjectInformation.cs" />
     <Compile Include="Project\ProjectLoadException.cs" />
     <Compile Include="Project\Project_TypeGuids.cs" />
+    <Compile Include="Project\SdkStyleProjectDetection.cs" />
     <Compile Include="Project\SolutionEventArgs.cs" />
     <Compile Include="Project\SolutionSection.cs" />
     <Compile Include="Project\TargetFrameworks\DotNet2x.cs" />
     <Compile Include="Project\TargetFrameworks\RedistLists.cs" />
     <Compile Include="Project\TargetFrameworks\TargetFramework.cs" />
     <Compile Include="Project\TargetFrameworks\DotNet4x.cs" />
+    <Compile Include="Project\TargetFrameworks\DotNetCore.cs" />
     <Compile Include="Refactoring\CodeGenerator.cs" />
     <Compile Include="Services\IClipboard.cs" />
     <Compile Include="Services\IFileSystem.cs" />
@@ -332,6 +334,7 @@
     <Compile Include="Util\CustomThreadPoolTaskScheduler.cs" />
     <Compile Include="Util\DebugTimer.cs" />
     <Compile Include="Util\DotnetDetection.cs" />
+    <Compile Include="Util\DotnetCoreDetection.cs" />
     <Compile Include="Util\EasyCodeDom.cs" />
     <Compile Include="Util\EmbeddedResourceFileSystem.cs" />
     <Compile Include="Util\EnumBinding.cs" />

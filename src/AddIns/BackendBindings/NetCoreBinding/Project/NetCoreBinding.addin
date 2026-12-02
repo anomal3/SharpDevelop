@@ -1,0 +1,49 @@
+<AddIn name        = ".NET Core Binding"
+       author      = "BlueBoxProduction"
+       copyright   = "prj:///doc/copyright.txt"
+       description = "Backend binding for .NET (Core) SDK style projects (net6.0 - net10.0)"
+       addInManagerHidden = "preinstalled">
+	
+	<Manifest>
+		<Identity name = "ICSharpCode.NetCoreBinding"/>
+		<Dependency addin = "SharpDevelop" />
+	</Manifest>
+	
+	<Runtime>
+		<Import assembly = "NetCoreBinding.dll"/>
+		<Import assembly = ":ICSharpCode.SharpDevelop"/>
+		<Import assembly = ":ICSharpCode.NRefactory.CSharp"/>
+	</Runtime>
+	
+	<!-- The project type GUID is the one Visual Studio writes for '.NET (Core)' C# projects. -->
+	<Path path = "/SharpDevelop/Workbench/ProjectBindings">
+		<ProjectBinding id                   = "C#Core"
+		                guid                 = "{9A19103F-16F7-4668-87BD-5F6D096A4E4B}"
+		                supportedextensions  = ".cs"
+		                projectfileextension = ".csproj"
+		                class                = "NetCoreBinding.NetCoreProjectBinding" />
+	</Path>
+	
+	<Path path = "/SharpDevelop/BackendBindings/ProjectOptions/C#Core">
+		<OptionPanel id    = "Application"
+		             label = "${res:Dialog.ProjectOptions.ApplicationSettings}"
+		             class = "ICSharpCode.SharpDevelop.Gui.OptionPanels.ApplicationSettings"/>
+		<OptionPanel id    = "ReferencePaths"
+		             label = "${res:Dialog.ProjectOptions.ReferencePaths}"
+		             class = "ICSharpCode.SharpDevelop.Gui.OptionPanels.ReferencePaths"/>
+		<OptionPanel id    = "BuildEvents"
+		             label = "${res:Dialog.ProjectOptions.BuildEvents}"
+		             class = "ICSharpCode.SharpDevelop.Gui.OptionPanels.BuildEvents"/>
+		<OptionPanel id    = "DebugOptions"
+		             label = "${res:Dialog.ProjectOptions.DebugOptions}"
+		             class = "ICSharpCode.SharpDevelop.Gui.OptionPanels.DebugOptions"/>
+		<Include id = "AllManaged" path="/SharpDevelop/BackendBindings/ProjectOptions/AllManaged"/>
+	</Path>
+	
+
+	<Path name = "/Workspace/Icons">
+		<Icon id         = "C#CorePrj"
+		      language   = "C#Core"
+		      resource   = "C#.ProjectIcon"/>
+	</Path>
+</AddIn>

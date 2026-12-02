@@ -418,6 +418,17 @@ namespace ICSharpCode.SharpDevelop.Project
 				throw new ProjectLoadException(SD.ResourceService.GetString("ICSharpCode.SharpDevelop.Commands.ProjectBrowser.NoBackendForProjectType"));
 			
 			// Set type GUID based on file extension
+			// SDK style project file (<Project Sdk="Microsoft.NET.Sdk">): route to NetCoreBinding.
+			// Visual Studio writes such files without the MSBuild 2003 namespace, which the MSBuild
+			// object model loaded in SharpDevelop cannot parse (MSB4041), so normalize the file first.
+			if (SdkStyleProjectDetection.IsSdkStyleProjectFile(info.FileName)) {
+				SdkStyleProjectDetection.EnsureMsBuildNamespace(info.FileName);
+				if (descriptor.Language != SdkStyleProjectDetection.CoreLanguageName) {
+					ProjectBindingDescriptor coreBinding = projectBindings.FirstOrDefault(b => b.Language == SdkStyleProjectDetection.CoreLanguageName);
+					if (coreBinding != null)
+						descriptor = coreBinding;
+				}
+			}
 			info.TypeGuid = descriptor.TypeGuid;
 			IProjectBinding binding = descriptor.Binding;
 			if (binding == null)

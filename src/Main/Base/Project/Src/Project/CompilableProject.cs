@@ -160,13 +160,13 @@ namespace ICSharpCode.SharpDevelop.Project
 		}
 		
 		[Browsable(false)]
-		public string TargetFrameworkVersion {
+		public virtual string TargetFrameworkVersion {
 			get { return GetEvaluatedProperty("TargetFrameworkVersion") ?? "v2.0"; }
 			set { SetProperty("TargetFrameworkVersion", value); }
 		}
 		
 		[Browsable(false)]
-		public string TargetFrameworkProfile {
+		public virtual string TargetFrameworkProfile {
 			get { return GetEvaluatedProperty("TargetFrameworkProfile"); }
 			set { SetProperty("TargetFrameworkProfile", value); }
 		}

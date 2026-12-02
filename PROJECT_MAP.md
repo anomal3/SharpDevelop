@@ -3,7 +3,7 @@
 Составляет Bluegent по исходникам (обновляется сама; списки файлов не правь руками). Описания модулей — строки «>» под заголовками — дописывает модель, они сохраняются.
 Как пользоваться: найди модуль и файл здесь, точное место (файл:строка) — инструментом project_map / pc_project_map ("где X?"), и читай только нужный кусок файла, а не весь проект.
 
-Файлов: 5463, объявлений: 44916.
+Файлов: 5466, объявлений: 44934.
 
 ## `data/templates/file`
 > File templates for generating C# .NET configuration classes, including reusable configuration element/section/collection patterns and a ready `RecentFiles` collection example.
@@ -4774,10 +4774,12 @@
 - `src/Main/Base/Project/Project/ProjectInformation.cs` — ICSharpCode.SharpDevelop.Project (24) (методов: 6)
 - `src/Main/Base/Project/Project/ProjectLoadException.cs` — ICSharpCode.SharpDevelop.Project (24) (методов: 13)
 - `src/Main/Base/Project/Project/Project_TypeGuids.cs` — ICSharpCode.SharpDevelop.Project (24) (методов: 1)
+- `src/Main/Base/Project/Project/SdkStyleProjectDetection.cs` — ICSharpCode.SharpDevelop.Project (23) (методов: 2)
 - `src/Main/Base/Project/Project/SolutionEventArgs.cs` — ICSharpCode.SharpDevelop.Project (21) (методов: 4)
 - `src/Main/Base/Project/Project/SolutionSection.cs` — ICSharpCode.SharpDevelop.Project (25) (методов: 9)
 - `src/Main/Base/Project/Project/TargetFrameworks/DotNet2x.cs` — ICSharpCode.SharpDevelop.Project.TargetFrameworks (23) (методов: 8)
 - `src/Main/Base/Project/Project/TargetFrameworks/DotNet4x.cs` — ICSharpCode.SharpDevelop.Project (23) (методов: 7)
+- `src/Main/Base/Project/Project/TargetFrameworks/DotNetCore.cs` — ICSharpCode.SharpDevelop.Project.TargetFrameworks (23) (методов: 4)
 - `src/Main/Base/Project/Project/TargetFrameworks/RedistLists.cs` — ICSharpCode.SharpDevelop.Project.TargetFrameworks (25) (методов: 3)
 - `src/Main/Base/Project/Project/TargetFrameworks/TargetFramework.cs` — ICSharpCode.SharpDevelop.Project (28) (методов: 7)
 - `src/Main/Base/Project/Refactoring/CodeGenerator.cs` — ICSharpCode.SharpDevelop.Refactoring (25) (методов: 17)
@@ -5157,6 +5159,7 @@
 - `src/Main/Base/Project/Util/CompositeDisposable.cs` — ICSharpCode.SharpDevelop (22) (методов: 3)
 - `src/Main/Base/Project/Util/CustomThreadPoolTaskScheduler.cs` — ICSharpCode.SharpDevelop (23) (методов: 4)
 - `src/Main/Base/Project/Util/DebugTimer.cs` — ICSharpCode.SharpDevelop (25) (методов: 4)
+- `src/Main/Base/Project/Util/DotnetCoreDetection.cs` — ICSharpCode.SharpDevelop (24) (методов: 9)
 - `src/Main/Base/Project/Util/DotnetDetection.cs` — ICSharpCode.SharpDevelop (24) (методов: 19)
 - `src/Main/Base/Project/Util/EasyCodeDom.cs` — ICSharpCode.EasyCodeDom (22) (методов: 54)
 - `src/Main/Base/Project/Util/EmbeddedResourceFileSystem.cs` — ICSharpCode.SharpDevelop (26) (методов: 6)

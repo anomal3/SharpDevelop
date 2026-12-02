@@ -1072,7 +1072,7 @@ namespace ICSharpCode.SharpDevelop.Project
 		/// <summary>
 		/// re-creates the list of project items and the list of available item types
 		/// </summary>
-		internal void CreateItemsListFromMSBuild()
+		protected internal void CreateItemsListFromMSBuild()
 		{
 			SD.MainThread.VerifyAccess();
 			

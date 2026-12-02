@@ -48,6 +48,16 @@ namespace ICSharpCode.SharpDevelop.Project
 		public static readonly TargetFramework Net481 = new DotNet4x(Versions.V4_8_1, RedistLists.Net481, DotnetDetection.IsDotnet481Installed);
 		
 		/// <summary>
+		/// .NET (Core) target frameworks (SDK-style projects, built with the external 'dotnet' CLI).
+		/// They are NOT part of the desktop .NET Framework family (IsDesktopFramework == false),
+		/// so they never appear in the v4.x framework lists used by the .NET Framework code paths.
+		/// </summary>
+		public static readonly TargetFramework NetCore60 = new NetCoreTargetFramework("net6.0", new Version(6, 0));
+		public static readonly TargetFramework NetCore80 = new NetCoreTargetFramework("net8.0", new Version(8, 0));
+		public static readonly TargetFramework NetCore90 = new NetCoreTargetFramework("net9.0", new Version(9, 0));
+		public static readonly TargetFramework NetCore100 = new NetCoreTargetFramework("net10.0", new Version(10, 0));
+		
+		/// <summary>
 		/// All desktop .NET Framework 4.x target frameworks known to this IDE version, newest first.
 		/// Used by the tree-based target framework selection in the project options.
 		/// </summary>

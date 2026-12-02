@@ -75,15 +75,66 @@
 события `ProjectService.*`, к вехе отношения не имеют). Все 50 `.xpt` после правки остаются
 корректным XML.
 
-## Веха 3 — Поддержка .NET Core (ASP.NET пока без) (⏳ в работе)
+## Веха 3 — Поддержка .NET Core (ASP.NET пока без) (✅ готова, требует визуальной проверки)
 
-1. Новый backend-binding `NetCoreBinding`: SDK-style `.csproj` (`<Project Sdk="Microsoft.NET.Sdk">`),
-   `TargetFramework` = `net8.0` / `net6.0` / `net10.0`, сборка через `dotnet build` (`ProcessRunner`),
-   запуск проекта через `dotnet run`.
-2. IntelliSense/анализ для Core-проектов через существующий NRefactory + разрешённые сборки из
-   `Microsoft.NETCore.App`/`Microsoft.WindowsDesktop.App` runtime-папок.
-3. Шаблоны проектов .NET Core (Console, Class Library, WPF).
-4. ASP.NET / ASP.NET Core — **сознательно отложено** на следующий шаг.
+1. **Новый backend-binding `NetCoreBinding`** (`src/AddIns/BackendBindings/NetCoreBinding`,
+   подключён в `SharpDevelop.sln`, аддин грузится при старте IDE — в логе `Loading addin .NET Core Binding`):
+   - `NetCoreProjectBinding` + `NetCoreProject : CompilableProject` + `NetCoreProjectBehavior`;
+   - язык проекта — `C#Core`, GUID проекта `{9A19103F-16F7-4668-87BD-5F6D096A4E4B}` (тот же, что у VS для
+     «.NET (Core)» C#-проектов), регистрация в `/SharpDevelop/Workbench/ProjectBindings` и панель
+     опций проекта `/SharpDevelop/BackendBindings/ProjectOptions/C#Core`;
+   - SDK-style `.csproj` распознаётся `SdkStyleProjectDetection.IsSdkStyleProjectFile()` (по атрибуту
+     `Sdk` на `<Project>`) и **маршрутизируется в NetCoreBinding** в `SDProjectService.LoadProject()` —
+     раньше любой `.csproj` уходил в CSharpBinding;
+   - целевой фреймворк читается/пишется как SDK-свойство `<TargetFramework>net8.0</TargetFramework>`
+     (`NetCoreProject.TargetFrameworkMoniker`, `TargetFrameworkVersion`/`TargetFrameworkProfile` в
+     `CompilableProject` сделаны `virtual` и переопределены);
+   - при создании проекта ставятся обязательные для SDK-проекта свойства
+     `EnableDefaultCompileItems=false` (иначе `dotnet build` падает с NETSDK1022 из-за дубля `<Compile>`)
+     и `GenerateAssemblyInfo=false` (SDK-генерируемый `AssemblyInfo.cs` конфликтовал бы с
+     `Properties\AssemblyInfo.cs`, а wildcard-версия `1.0.*` — с детерминированной сборкой, CS8357);
+     атрибут `Sdk="Microsoft.NET.Sdk"` выставляется через reflection, потому что в сборке, против которой
+     компилируется аддин (`Reference Assemblies\v4.8\Microsoft.Build.dll`), свойства `Sdk` ещё нет,
+     а в реально загружаемой из `bin\` версии 15.1 оно есть.
+2. **Сборка через внешний `dotnet`** (`NetCoreBuildRunner`, а не через MSBuild внутри IDE):
+   `dotnet build|clean -nologo -v:m|diag -p:Configuration=…` через `ProcessRunner`, stdout+stderr
+   одним потоком, строки вида `file.cs(12,34) : error CS1002: текст` разбираются регулярным
+   выражением в `BuildError` → ошибки попадают в Error List и Output Pad как у обычных проектов;
+   отмена сборки убивает процесс `dotnet`. Проверено: `dotnet build` внешнего тестового
+   net8.0-проекта с `EnableDefaultCompileItems=false` собирает `bin\Debug\net8.0\HelloCore.exe`.
+3. **Списки .NET Core в IDE**: `DotnetCoreDetection` (`src/Main/Base/Project/Util`) находит
+   `dotnet.exe` (DOTNET_ROOT / Program Files), перечисляет установленные runtime'ы
+   (`shared\Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App`) и папки reference-сборок
+   (`packs\Microsoft.NETCore.App.Ref\<ver>\ref\net8.0`), с откатом на runtime-папку.
+   `NetCoreTargetFramework` (`TargetFrameworks\DotNetCore.cs`) даёт фреймворки `NetCore60/80/90/100`,
+   зарегистрированные в `/SharpDevelop/TargetFrameworks`; `IsDesktopFramework == false`, поэтому они
+   не попадают ни в v4.x-списки, ни в «Upgrade project», а в New Project Dialog показываются только
+   если соответствующий runtime реально установлен.
+4. **IntelliSense/анализ Core-проектов**: `NetCoreProject.ResolveAssemblyReferences()` отдаёт NRefactory
+   сборки из reference-pack'ов вместо MSBuild-таргета `ResolveAssemblyReferences` (который хостящийся
+   MSBuild для `net8.0` выполнить не может); парсер и completion — существующие C#-привязки
+   (`CSharpAmbience`, parser-кодon CSharpBinding по `.cs`). Проверено: IDE открыла net8.0-проект и
+   распарсила его (`HelloCore: ParseFiles() finished … 1 files were parsed`).
+5. **Шаблоны проектов .NET Core** (`data/templates/project/NetCore/`): `ConsoleProject.xpt` и
+   `ClassLibrary.xpt` (категория `.NET Core`, `language="C#Core"`,
+   `SupportedTargetFrameworks = net6.0;net8.0;net9.0;net10.0`). `TemplateFileDoozer` обходит папку
+   рекурсивно, отдельные правки ядра не потребовались.
+6. **Совместимость с чужими файлами**: Visual Studio пишет SDK-style `.csproj` **без** xmlns, а
+   хостящийся в IDE MSBuild 15.1 без него отказывается парсить (`MSB4041`). `LoadProject()` теперь
+   перед загрузкой дописывает `xmlns="http://schemas.microsoft.com/developer/msbuild/2003"` к
+   `<Project>` (через `SdkStyleProjectDetection.EnsureMsBuildNamespace`). Проверено: файл с этим
+   xmlns одинаково собирается и `dotnet build`, и открывается в IDE; файл без xmlns в IDE падал
+   с «Ошибка во время загрузки».
+7. ASP.NET / ASP.NET Core — **сознательно отложено** на следующий шаг.
+
+Итог (проверено): `build.cmd` и `build.cmd tests` — **0 ошибок** (53 и 0 предупреждений),
+`bin\SharpDevelop.exe` стартует, аддин NetCoreBinding грузится, net8.0-проект открывается в
+ProjectBrowser и парсится.
+
+Осталось за вехой (следующие шаги, не блокируют): запуск Core-проекта под отладчиком
+(штатный CorDebug-отладчик IDE с .NET Core не работает — нужен `dotnet run`/переход на внешний
+debugger), шаблоны Core-файлов и `appsettings`/`Content`-item'ы, `PackageReference`-диалог вместо
+старого ReferenceDialog (он заточен под GAC), корректный `Clean` в solution-билде для Core-проектов.
 
 ## Веха 4 — Загрузка своих (внешних) шаблонов (⏳ в работе)
 
